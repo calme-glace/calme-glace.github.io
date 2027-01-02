@@ -333,6 +333,67 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
         }
 
+        .narrative-timeline-rail {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .narrative-timeline-rail {
+                padding-left: 1.85rem;
+            }
+        }
+
+        .narrative-timeline-rail::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.15rem;
+            bottom: 1.15rem;
+            width: 2px;
+            background: linear-gradient(180deg,
+                rgba(91, 134, 168, 0.72) 0%,
+                rgba(91, 134, 168, 0.55) 50%,
+                rgba(91, 134, 168, 0.72) 100%
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @media (min-width: 640px) {
+            .narrative-timeline-rail::before {
+                left: 7px;
+            }
+        }
+
+        .narrative-timeline-node {
+            position: relative;
+        }
+
+        .narrative-timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 1.05rem;
+            width: 12px;
+            height: 12px;
+            margin-left: 0;
+            border-radius: 9999px;
+            background: #FFFFFF;
+            border: 2px solid #5B86A8;
+            box-shadow: 0 0 0 3px rgba(234, 236, 239, 0.96);
+            z-index: 2;
+        }
+
+        @media (min-width: 640px) {
+            .narrative-timeline-node::before {
+                left: -1.85rem;
+                top: 1.12rem;
+                width: 13px;
+                height: 13px;
+            }
+        }
+
         .inner-note-card {
             position: relative;
             min-width: 0;
@@ -764,7 +825,7 @@
                     </div>
                     <div class="flex flex-wrap gap-1.5 sm:gap-2">
                         <span class="tag-badge px-3 py-1 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap">정신과 교수</span>
-                        <span class="tag-badge px-3 py-1 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap">창연 호위</span>
+                        <span class="tag-badge px-3 py-1 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap">호위</span>
                         <span class="tag-badge px-3 py-1 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap">별명: 설묘</span>
                     </div>
                 </div>
@@ -821,126 +882,141 @@
         </section>
 
         <!-- [TAB 2: 서사] -->
-        <section id="panel-narrative" class="tab-panel space-y-2.5 sm:space-y-3.5">
-            <article class="record-card overflow-hidden">
-                <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                        class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3301년</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">조용히 스민 냉기</h3>
+        <section id="panel-narrative" class="tab-panel">
+            <div class="narrative-timeline-rail space-y-2.5 sm:space-y-3">
+                    <div class="narrative-timeline-node">
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3301년</span>
+                                    <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">조용히 스민 냉기</h3>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            5세 때 처음으로 손에 들고 있던 컵에 있는 물이 얼음으로 변하는 일이 있었음. 너무 어려 그게 능력이라는 걸 제대로 알지 못했고, 자라면서 물을 얼음으로 바꾸거나 다시 물로 되돌릴 수 있다는 걸 알게 됨.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                    <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                </button>
-                <div class="record-card-body">
-                    <div class="record-card-body-inner">
-                        <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                            <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                5세 때 처음으로 손에 들고 있던 컵에 있는 물이 얼음으로 변하는 일이 있었음. 너무 어려 그게 능력이라는 걸 제대로 알지 못했고, 자라면서 물을 얼음으로 바꾸거나 다시 물로 되돌릴 수 있다는 걸 알게 됨.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </article>
 
-            <article class="record-card overflow-hidden">
-                <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                        class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3312년 봄~가을</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">친구와의 일화</h3>
+                    <div class="narrative-timeline-node">
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3312년 봄~가을</span>
+                                    <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">친구와의 일화</h3>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            16세 때 진학 문제로 힘들어하던 단짝 친구를 돕기 위해 함께 공부하고 해야 할 일을 정리해 줌. 하지만 가을에 친구가 바랐던 건 해결 방법보다 이야기를 들어주는 일이었음. 이 경험을 통해 은비가 생각하는 도움이 항상 상대에게 필요한 도움은 아닐 수 있다는 걸 알게 됨.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                    <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                </button>
-                <div class="record-card-body">
-                    <div class="record-card-body-inner">
-                        <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                            <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                16세 때 진학 문제로 힘들어하던 단짝 친구를 돕기 위해 함께 공부하고 해야 할 일을 정리해 줌. 하지만 가을에 친구가 바랐던 건 해결 방법보다 이야기를 들어주는 일이었음. 이 경험을 통해 은비가 생각하는 도움이 항상 상대에게 필요한 도움은 아닐 수 있다는 걸 알게 됨.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </article>
 
-            <article class="record-card overflow-hidden">
-                <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                        class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3313년~3316년</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">심리학과 철학, 의대 진학</h3>
+                    <div class="narrative-timeline-node">
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3313년~3316년</span>
+                                    <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">심리학과 철학, 의대 진학</h3>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            사람마다 감정과 행동이 다른 이유와 회복 속도의 차이에 관심을 갖고 고2(17세)에는 심리학을 고3(18세)에는 철학을 탐구함. 3316년(20세), 의대 진학 후에도 환자마다 치료를 받아들이는 태도와 걱정하는 부분이 다르다는 점에 주목했고, 정신건강의학과를 선택함.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                    <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                </button>
-                <div class="record-card-body">
-                    <div class="record-card-body-inner">
-                        <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                            <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                사람마다 감정과 행동이 다른 이유와 회복 속도의 차이에 관심을 갖고 고2(17세)에는 심리학을 고3(18세)에는 철학을 탐구함. 3316년(20세), 의대 진학 후에도 환자마다 치료를 받아들이는 태도와 걱정하는 부분이 다르다는 점에 주목했고, 정신건강의학과를 선택함.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </article>
 
-            <article class="record-card overflow-hidden">
-                <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                        class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3318년</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">물살을 막아내다</h3>
+                    <div class="narrative-timeline-node">
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3318년</span>
+                                    <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">물살을 막아내다</h3>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            22세에 갑작스레 물의 흐름이 변해 사람들이 위험해진 현장에서 주변의 물을 얼려 위험한 물살을 막고 사람들이 안전하게 빠져나갈 수 있도록 도움. 이 일을 계기로 현장을 정리하러 온 창연을 처음 알게 됨.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                    <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                </button>
-                <div class="record-card-body">
-                    <div class="record-card-body-inner">
-                        <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                            <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                22세에 갑작스레 물의 흐름이 변해 사람들이 위험해진 현장에서 주변의 물을 얼려 위험한 물살을 막고 사람들이 안전하게 빠져나갈 수 있도록 도움. 이 일을 계기로 현장을 정리하러 온 창연을 처음 알게 됨.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </article>
 
-            <article class="record-card overflow-hidden">
-                <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                        class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3320년</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">창연의 호위가 되다</h3>
+                    <div class="narrative-timeline-node">
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3320년</span>
+                                    <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">창연의 호위가 되다</h3>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            22세 사고 현장에서의 대응을 바탕으로 24세에 정식으로 창연에 입단하여 호위 직책이 됨. 늘 그렇듯 차분하고 성실하게 호위로서의 역할을 해내고 있음.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                    <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                </button>
-                <div class="record-card-body">
-                    <div class="record-card-body-inner">
-                        <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                            <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                22세 사고 현장에서의 대응을 바탕으로 24세에 정식으로 창연에 입단하여 호위 직책이 됨. 늘 그렇듯 차분하고 성실하게 호위로서의 역할을 해내고 있음.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </article>
 
-            <article class="record-card overflow-hidden">
-                <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                        class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                        <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3324년</span>
-                        <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">정신과 교수가 되다</h3>
-                    </div>
-                    <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                </button>
-                <div class="record-card-body">
-                    <div class="record-card-body-inner">
-                        <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                            <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                호위로 활동하면서도 의학의 길을 놓지 않고 수련을 마쳐 28세에 정식으로 정신과 교수가 됨. 현재는 창연의 호위이자 정신과 교수로 일하고 있음.
-                            </p>
-                        </div>
+                    <div class="narrative-timeline-node">
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">3324년</span>
+                                    <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">정신과 교수가 되다</h3>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            호위로 활동하면서도 의학의 길을 놓지 않고 수련을 마쳐 28세에 정식으로 정신과 교수가 됨. 현재는 창연의 호위이자 정신과 교수로 일하고 있음.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 </div>
-            </article>
+            
         </section>
 
         <!-- [TAB 3: 내면] -->
@@ -1060,20 +1136,6 @@
                     </p>
                 </div>
             </div>
-
-            <div class="ice-sub-node rounded-2xl p-4 sm:p-6 space-y-3.5 sm:space-y-4">
-                <h3 class="font-serif text-sm sm:text-base font-bold text-primary-var">장비</h3>
-                <div class="grid grid-cols-2 gap-3 sm:gap-4">
-                    <div class="ice-sub-node corner-bracket rounded-2xl p-3.5 sm:p-5">
-                        <div class="font-serif text-sm sm:text-base font-bold text-primary-var mb-1">완압주</div>
-                        <p class="text-[13px] sm:text-sm text-secondary-var leading-[1.68] sm:leading-[1.75]">평소 주로 사용하는 장비.</p>
-                    </div>
-                    <div class="ice-sub-node corner-bracket rounded-2xl p-3.5 sm:p-5">
-                        <div class="font-serif text-sm sm:text-base font-bold text-primary-var mb-1">호생포</div>
-                        <p class="text-[13px] sm:text-sm text-secondary-var leading-[1.68] sm:leading-[1.75]">비상 상황에만 사용하는 보조 장비.</p>
-                    </div>
-                </div>
-            </div>
         </section>
 
         <!-- [TAB 6: 도생] -->
@@ -1112,176 +1174,250 @@
                 </div>
             </div>
 
-            <div class="ice-module rounded-2xl p-4 sm:p-7 space-y-2">
-                <h3 class="font-serif text-sm sm:text-lg font-bold text-primary-var">도생 끝의 귀항</h3>
-                <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                    수많은 죽음과 이별을 지켜보며 조용한 무력감과 책임감을 함께 짊어졌고, 1919년 별세와 동시에 귀항함.
-                </p>
-            </div>
-
+            <!-- 통합 연대기 (윌리엄 오슬러의 일생 & 도생 시기) -->
             <div class="ice-module rounded-2xl p-4 sm:p-7">
-                <div class="flex items-center justify-between border-b border-var pb-2.5 mb-4 sm:mb-5">
-                    <h3 class="font-serif text-sm sm:text-lg font-bold text-primary-var">윌리엄 오슬러의 일생</h3>
-                </div>
-
-                <div class="overflow-x-auto no-scrollbar pb-1">
-                    <div class="relative min-w-[540px] sm:min-w-0">
-                        <div class="absolute top-[5px] left-0 right-0 h-[2px] bg-[#969EA9]/45"></div>
-                        <div class="grid grid-cols-4 gap-3.5 sm:gap-4">
-                            <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
-                                <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1849</div>
-                                <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">캐나다 온타리오주 출생.</p>
-                            </div>
-                            <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
-                                <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1872</div>
-                                <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">맥길 대학교 의과대학 졸업 후 의학자·교육자로 활동 시작.</p>
-                            </div>
-                            <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
-                                <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1889 – 1905</div>
-                                <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">존스 홉킨스 병원·의과대학과 옥스퍼드 대학교에서 병상 임상 교육을 정착시킴.</p>
-                            </div>
-                            <div class="relative pt-5">
-                                <span class="absolute left-0 top-0 w-2.5 h-2.5 rounded-full bg-[#6B95B8] ring-4 ring-[#EAECEF]"></span>
-                                <div class="text-xs sm:text-sm font-mono font-bold text-sheer-blue mb-1">1919</div>
-                                <p class="text-xs sm:text-sm text-primary-var leading-[1.7]">영국 옥스퍼드에서 별세.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 도생 연대기 모듈 -->
-            <div class="ice-module rounded-2xl p-4 sm:p-7">
-                <div class="flex items-center justify-between border-b border-var pb-2.5 mb-3.5 sm:mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-var pb-2.5 mb-4 sm:mb-5">
                     <h3 onclick="collapseRecordModule(event, this)" title="클릭하면 열린 카드를 모두 닫습니다"
                         class="font-serif text-sm sm:text-lg font-bold text-primary-var cursor-pointer hover:text-sheer-blue transition-colors select-none">
-                        도생 연대기 (1884 – 1919)
+                        윌리엄 오슬러의 일생 &amp; 도생 연대기
                     </h3>
+                    <div class="flex items-center gap-3 text-[11.5px] sm:text-xs text-muted-var font-serif">
+                        <span class="inline-flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-[#969EA9]/60 inline-block"></span>
+                            <span>생애</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-sheer-blue font-medium">
+                            <i data-lucide="snowflake" class="w-3 h-3"></i>
+                            <span>도생 시기 (1884–1919)</span>
+                        </span>
+                    </div>
                 </div>
 
-                <div class="space-y-2.5 sm:space-y-3">
-                    <article class="record-card overflow-hidden">
-                        <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                                class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1884 - 1889</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">존스 홉킨스 병원 개원</h4>
-                            </div>
-                            <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                        </button>
-                        <div class="record-card-body">
-                            <div class="record-card-body-inner">
-                                <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                                    <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                        병원 개원 후 환자를 직접 살피고 학생들을 가르침. 관찰하고 경청하는 과정 속에서 책 속의 지식보다 눈앞의 사람을 먼저 바라보게 됨.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
+                <div class="relative pl-5 sm:pl-6 space-y-2.5 sm:space-y-3">
+                    <!-- 세로 타임라인 축 -->
+                    <div class="absolute left-[7px] sm:left-[9px] top-4 bottom-4 w-[1.5px] bg-gradient-to-b from-[#969EA9]/40 via-[#5B86A8]/45 to-[#5B86A8]/35 pointer-events-none"></div>
 
-                    <article class="record-card overflow-hidden">
-                        <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                                class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1892</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">『내과학의 원리와 실제』 초판 출간</h4>
-                            </div>
-                            <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                        </button>
-                        <div class="record-card-body">
-                            <div class="record-card-body-inner">
-                                <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                                    <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                        환자를 보고 학생들을 가르치며 쌓은 지식과 경험을 책으로 정리해 남김. 현장에서 얻은 배움에서 머무르지 않고, 더 많은 이들에게 전해질 수 있도록 했음.
-                                    </p>
+                    <!-- 1849 (생애) -->
+                    <div class="relative">
+                        <span class="absolute -left-[20px] sm:-left-[23px] top-4 w-3 h-3 rounded-full bg-[#E2E5EA] border-2 border-[#969EA9] ring-4 ring-[#EAECEF] z-10"></span>
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold text-muted-var bg-[#E2E5EA]/80 border border-[#969EA9]/40 shrink-0">1849</span>
+                                    <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">캐나다 온타리오주 출생</h4>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            캐나다 온타리오주에서 태어나 훗날 현대 의학 교육의 기틀을 세우는 삶을 시작함.
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
+                    </div>
 
-                    <article class="record-card overflow-hidden">
-                        <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                                class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1893</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">존스 홉킨스 의과대학 개교</h4>
-                            </div>
-                            <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                        </button>
-                        <div class="record-card-body">
-                            <div class="record-card-body-inner">
-                                <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                                    <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                        의과대학에서도 학생들을 가르치는 일에 매진함. 가르치는 과정이란 곧 스스로를 돌아보는 일임을 깨달으며, 설명하고 질문을 받는 순환 속에서 지식을 더욱 단단하게 다듬음.
-                                    </p>
+                    <!-- 1872 (생애) -->
+                    <div class="relative">
+                        <span class="absolute -left-[20px] sm:-left-[23px] top-4 w-3 h-3 rounded-full bg-[#E2E5EA] border-2 border-[#969EA9] ring-4 ring-[#EAECEF] z-10"></span>
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold text-muted-var bg-[#E2E5EA]/80 border border-[#969EA9]/40 shrink-0">1872</span>
+                                    <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">맥길 대학교 의과대학 졸업</h4>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            맥길 대학교 의과대학을 졸업한 뒤 의학자이자 교육자로 활동을 시작함.
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
+                    </div>
 
-                    <article class="record-card overflow-hidden">
-                        <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                                class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1898</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">왕립 학회 회원 선출</h4>
-                            </div>
-                            <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                        </button>
-                        <div class="record-card-body">
-                            <div class="record-card-body-inner">
-                                <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                                    <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                        학술적 성취와 연구의 깊이를 인정받아 왕립 학회 회원으로 선출됨. 현장 진료와 교육을 병행하면서도 연구와 저술의 끈을 놓지 않음.
-                                    </p>
+                    <!-- 1884 - 1889 (도생 시기) -->
+                    <div class="relative">
+                        <span class="absolute -left-[23px] sm:-left-[26px] top-3.5 w-[18px] h-[18px] rounded-full bg-[#F1F5F9] border border-[#5B86A8]/70 ring-4 ring-[#EAECEF] flex items-center justify-center text-sheer-blue z-10" title="도생 시기">
+                            <i data-lucide="snowflake" class="w-2.5 h-2.5"></i>
+                        </span>
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">
+                                        <i data-lucide="snowflake" class="w-3 h-3"></i>
+                                        <span>1884 - 1889</span>
+                                    </span>
+                                    <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">존스 홉킨스 병원 개원</h4>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            병원 개원 후 환자를 직접 살피고 학생들을 가르침. 병상 임상 교육을 정착시키며, 관찰하고 경청하는 과정 속에서 책 속의 지식보다 눈앞의 사람을 먼저 바라보게 됨.
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
+                    </div>
 
-                    <article class="record-card overflow-hidden">
-                        <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                                class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1905</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">옥스퍼드 대학교 왕립 석좌교수 부임</h4>
-                            </div>
-                            <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                        </button>
-                        <div class="record-card-body">
-                            <div class="record-card-body-inner">
-                                <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                                    <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                        존스 홉킨스를 떠나 옥스퍼드 대학교 의학 왕립 석좌교수로 자리를 옮김. 새로운 환경과 사람들을 마주하는 적응의 과정 속에서도 학생들을 가르치고 연구를 이어가는 본질은 변하지 않음.
-                                    </p>
+                    <!-- 1892 (도생 시기) -->
+                    <div class="relative">
+                        <span class="absolute -left-[23px] sm:-left-[26px] top-3.5 w-[18px] h-[18px] rounded-full bg-[#F1F5F9] border border-[#5B86A8]/70 ring-4 ring-[#EAECEF] flex items-center justify-center text-sheer-blue z-10" title="도생 시기">
+                            <i data-lucide="snowflake" class="w-2.5 h-2.5"></i>
+                        </span>
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">
+                                        <i data-lucide="snowflake" class="w-3 h-3"></i>
+                                        <span>1892</span>
+                                    </span>
+                                    <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">『내과학의 원리와 실제』 초판 출간</h4>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            환자를 보고 학생들을 가르치며 쌓은 지식과 경험을 책으로 정리해 남김. 현장에서 얻은 배움에서 머무르지 않고, 더 많은 이들에게 전해질 수 있도록 했음.
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
+                    </div>
 
-                    <article class="record-card overflow-hidden">
-                        <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
-                                class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                                <span class="narrative-period-pill inline-block px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">1911 - 1919</span>
-                                <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">준남작 작위 수여와 영원한 안식</h4>
-                            </div>
-                            <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
-                        </button>
-                        <div class="record-card-body">
-                            <div class="record-card-body-inner">
-                                <div class="px-4 sm:px-6 py-3.5 sm:py-4">
-                                    <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
-                                        1911년 준남작 작위를 받고, 1919년 옥스퍼드에서 세상을 떠날 때까지 환자를 돌보고 학생들을 가르치며 기록을 남김. 별세와 동시에 도생을 마치고 귀항함.
-                                    </p>
+                    <!-- 1893 (도생 시기) -->
+                    <div class="relative">
+                        <span class="absolute -left-[23px] sm:-left-[26px] top-3.5 w-[18px] h-[18px] rounded-full bg-[#F1F5F9] border border-[#5B86A8]/70 ring-4 ring-[#EAECEF] flex items-center justify-center text-sheer-blue z-10" title="도생 시기">
+                            <i data-lucide="snowflake" class="w-2.5 h-2.5"></i>
+                        </span>
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">
+                                        <i data-lucide="snowflake" class="w-3 h-3"></i>
+                                        <span>1893</span>
+                                    </span>
+                                    <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">존스 홉킨스 의과대학 개교</h4>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            의과대학에서도 학생들을 가르치는 일에 매진함. 가르치는 과정이란 곧 스스로를 돌아보는 일임을 깨달으며, 설명하고 질문을 받는 순환 속에서 지식을 더욱 단단하게 다듬음.
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
+                    </div>
+
+                    <!-- 1898 (도생 시기) -->
+                    <div class="relative">
+                        <span class="absolute -left-[23px] sm:-left-[26px] top-3.5 w-[18px] h-[18px] rounded-full bg-[#F1F5F9] border border-[#5B86A8]/70 ring-4 ring-[#EAECEF] flex items-center justify-center text-sheer-blue z-10" title="도생 시기">
+                            <i data-lucide="snowflake" class="w-2.5 h-2.5"></i>
+                        </span>
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">
+                                        <i data-lucide="snowflake" class="w-3 h-3"></i>
+                                        <span>1898</span>
+                                    </span>
+                                    <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">왕립 학회 회원 선출</h4>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            학술적 성취와 연구의 깊이를 인정받아 왕립 학회 회원으로 선출됨. 현장 진료와 교육을 병행하면서도 연구와 저술의 끈을 놓지 않음.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- 1905 (도생 시기) -->
+                    <div class="relative">
+                        <span class="absolute -left-[23px] sm:-left-[26px] top-3.5 w-[18px] h-[18px] rounded-full bg-[#F1F5F9] border border-[#5B86A8]/70 ring-4 ring-[#EAECEF] flex items-center justify-center text-sheer-blue z-10" title="도생 시기">
+                            <i data-lucide="snowflake" class="w-2.5 h-2.5"></i>
+                        </span>
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">
+                                        <i data-lucide="snowflake" class="w-3 h-3"></i>
+                                        <span>1905</span>
+                                    </span>
+                                    <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">옥스퍼드 대학교 왕립 석좌교수 부임</h4>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            존스 홉킨스를 떠나 옥스퍼드 대학교 의학 왕립 석좌교수로 자리를 옮김. 새로운 환경과 사람들을 마주하는 적응의 과정 속에서도 학생들을 가르치고 연구를 이어가는 본질은 변하지 않음.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- 1911 - 1919 (도생 시기) -->
+                    <div class="relative">
+                        <span class="absolute -left-[23px] sm:-left-[26px] top-3.5 w-[18px] h-[18px] rounded-full bg-[#F1F5F9] border border-[#5B86A8]/70 ring-4 ring-[#EAECEF] flex items-center justify-center text-sheer-blue z-10" title="도생 시기">
+                            <i data-lucide="snowflake" class="w-2.5 h-2.5"></i>
+                        </span>
+                        <article class="record-card overflow-hidden">
+                            <button type="button" onclick="toggleRecordCard(this)" aria-expanded="false"
+                                    class="record-card-header px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2.5">
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                                    <span class="narrative-period-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold text-sheer-blue shrink-0">
+                                        <i data-lucide="snowflake" class="w-3 h-3"></i>
+                                        <span>1911 - 1919</span>
+                                    </span>
+                                    <h4 class="font-serif text-sm sm:text-base font-bold text-primary-var break-words">준남작 작위 수여와 영원한 안식</h4>
+                                </div>
+                                <i data-lucide="chevron-down" class="record-chevron w-4 h-4 text-muted-var shrink-0"></i>
+                            </button>
+                            <div class="record-card-body">
+                                <div class="record-card-body-inner">
+                                    <div class="px-4 sm:px-6 py-3.5 sm:py-4">
+                                        <p class="text-[13.5px] sm:text-[15px] text-secondary-var leading-[1.72] sm:leading-[1.82]">
+                                            1911년 준남작 작위를 받고, 1919년 영국 옥스퍼드에서 세상을 떠날 때까지 환자를 돌보고 학생들을 가르치며 기록을 남김. 별세와 동시에 도생을 마치고 귀항함.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1426,12 +1562,6 @@
         <!-- [TAB 9: 메신저] -->
         <section id="panel-messenger" class="tab-panel">
             <div class="grid grid-cols-2 gap-3 sm:gap-6">
-                <a href="https://curious.quizby.me/7P2qaz" target="_blank" rel="noopener noreferrer"
-                   class="ice-module rounded-2xl sm:rounded-3xl px-3.5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-2 sm:gap-3 min-w-0 no-underline cursor-pointer">
-                    <span class="font-serif text-[13px] sm:text-base font-bold text-primary-var truncate">과몰입</span>
-                    <span class="tag-badge px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-sm font-medium whitespace-nowrap shrink-0">P.W: 0724</span>
-                </a>
-
                 <a href="https://curious.quizby.me/pxFgYV" target="_blank" rel="noopener noreferrer"
                    class="ice-module rounded-2xl sm:rounded-3xl px-3.5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-2 sm:gap-3 min-w-0 no-underline cursor-pointer">
                     <span class="font-serif text-[13px] sm:text-base font-bold text-primary-var truncate">사담</span>
